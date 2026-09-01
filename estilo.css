@@ -1,0 +1,904 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+    overflow: hidden;
+}
+
+
+/* =========================================
+   CARTA Y GATO
+========================================= */
+
+.contenedor {
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: opacity 1s ease;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fff5fa 0%,
+            #ffd6e7 50%,
+            #ffb6d2 100%
+        );
+}
+
+
+/* CONTENEDOR DEL GATO */
+
+.carta {
+    width: 400px;
+
+    position: relative;
+
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    animation: aparecer 1.5s ease;
+}
+
+
+/* GATO SOSTENIENDO LA CARTA */
+
+.gato-carta {
+    width: 380px;
+    height: 380px;
+
+    object-fit: contain;
+
+    display: block;
+
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+
+/* EFECTO AL PASAR EL RATÓN */
+
+.carta:hover .gato-carta {
+    transform: scale(1.03);
+
+    filter:
+        drop-shadow(
+            0 10px 20px rgba(0,0,0,0.15)
+        );
+}
+
+
+/* TEXTO DEBAJO */
+
+.texto-carta {
+    position: relative;
+
+    z-index: 5;
+
+    margin-top: -20px;
+
+    background: rgba(255,255,255,0.92);
+
+    padding: 10px 22px;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.15);
+}
+
+
+.texto-carta span {
+    font-size: 16px;
+
+    color: #e75480;
+
+    font-weight: bold;
+}
+
+/* =========================================
+   PANTALLA DE CUMPLEAÑOS
+========================================= */
+
+.cumpleanos {
+    position: absolute;
+
+    width: 100%;
+    height: 100vh;
+
+    top: 0;
+    left: 0;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fff5fa 0%,
+            #ffd6e7 45%,
+            #ffb6d2 100%
+        );
+
+    animation: aparecer 1.5s ease;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   CONTENIDO
+========================================= */
+
+.contenido {
+    position: relative;
+
+    z-index: 20;
+
+    width: 100%;
+    max-width: 900px;
+
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* TÍTULO */
+
+.contenido h1 {
+    font-size: 40px;
+
+    color: #e75480;
+
+    margin-bottom: 20px;
+
+    white-space: nowrap;
+
+    animation: aparecer 2s ease;
+}
+
+
+/* TORTA */
+
+.torta {
+    font-size: 120px;
+
+    line-height: 1;
+
+    margin-bottom: 25px;
+
+    animation:
+        flotar 2s infinite ease-in-out,
+        aparecer 2s ease;
+}
+
+
+/* MENSAJES */
+
+.mensaje {
+    max-width: 700px;
+
+    font-size: 21px;
+
+    line-height: 1.7;
+
+    color: #555;
+
+    margin: 10px auto;
+
+    animation: aparecer 3s ease;
+}
+
+
+/* BOTÓN */
+
+.boton-fotos {
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   BOTÓN FOTOS
+========================================= */
+
+.boton-fotos {
+    margin-top: 35px;
+
+    padding: 14px 28px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #e75480;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+    transition: transform 0.3s ease,
+                background 0.3s ease;
+}
+
+.boton-fotos:hover {
+    transform: scale(1.08);
+
+    background: #d94370;
+}
+
+
+/* =========================================
+   GLOBOS
+========================================= */
+
+.globos {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 3;
+}
+
+.globo {
+    position: absolute;
+
+    font-size: 70px;
+
+    animation-name: subirGlobo;
+
+    animation-timing-function: ease-in-out;
+
+    animation-iteration-count: infinite;
+}
+
+
+/* posiciones */
+
+.globo1 {
+    left: 3%;
+    bottom: -100px;
+    animation-duration: 9s;
+}
+
+.globo2 {
+    left: 15%;
+    bottom: -150px;
+    animation-duration: 11s;
+    animation-delay: 1s;
+}
+
+.globo3 {
+    left: 28%;
+    bottom: -120px;
+    animation-duration: 10s;
+    animation-delay: 3s;
+}
+
+.globo4 {
+    right: 25%;
+    bottom: -100px;
+    animation-duration: 12s;
+    animation-delay: 2s;
+}
+
+.globo5 {
+    right: 10%;
+    bottom: -150px;
+    animation-duration: 9s;
+    animation-delay: 4s;
+}
+
+.globo6 {
+    right: 2%;
+    bottom: -100px;
+    animation-duration: 11s;
+    animation-delay: 1s;
+}
+
+.globo7 {
+    left: 45%;
+    bottom: -130px;
+    animation-duration: 13s;
+    animation-delay: 5s;
+}
+
+.globo8 {
+    right: 40%;
+    bottom: -120px;
+    animation-duration: 10s;
+    animation-delay: 6s;
+}
+
+
+/* =========================================
+   CORAZONES FLOTANTES
+========================================= */
+
+.corazones {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 4;
+}
+
+.corazon-flotante {
+    position: absolute;
+
+    font-size: 35px;
+
+    bottom: -60px;
+
+    animation-name: subirCorazon;
+
+    animation-timing-function: linear;
+
+    animation-iteration-count: infinite;
+}
+
+
+/* posiciones */
+
+.corazon1 {
+    left: 8%;
+    animation-duration: 14s;
+}
+
+.corazon2 {
+    left: 22%;
+    animation-duration: 17s;
+    animation-delay: 3s;
+}
+
+.corazon3 {
+    left: 35%;
+    animation-duration: 15s;
+    animation-delay: 6s;
+}
+
+.corazon4 {
+    right: 8%;
+    animation-duration: 16s;
+    animation-delay: 2s;
+}
+
+.corazon5 {
+    right: 22%;
+    animation-duration: 18s;
+    animation-delay: 5s;
+}
+
+.corazon6 {
+    right: 35%;
+    animation-duration: 14s;
+    animation-delay: 8s;
+}
+
+.corazon7 {
+    left: 50%;
+    animation-duration: 17s;
+    animation-delay: 4s;
+}
+
+.corazon8 {
+    right: 45%;
+    animation-duration: 15s;
+    animation-delay: 7s;
+}
+
+
+/* =========================================
+   PANTALLA DE FOTOS
+========================================= */
+
+.pantalla-fotos {
+    position: absolute;
+
+    width: 100%;
+    height: 100vh;
+
+    top: 0;
+    left: 0;
+
+    display: none;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fff5fa 0%,
+            #ffd6e7 50%,
+            #ffb6d2 100%
+        );
+
+    overflow: hidden;
+}
+
+.pantalla-fotos h2 {
+    color: #e75480;
+
+    font-size: 35px;
+
+    margin-bottom: 45px;
+
+    animation: aparecer 1s ease;
+}
+
+
+/* =========================================
+   GALERÍA
+========================================= */
+
+.galeria {
+    width: 90%;
+
+    max-width: 1100px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 40px;
+}
+
+
+/* =========================================
+   FOTOS
+========================================= */
+
+.foto-contenedor {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    animation: aparecer 1.5s ease;
+}
+
+
+/* FOTO GATO - HORIZONTAL */
+
+.foto-izquierda {
+    width: 380px;
+}
+
+.foto-izquierda img {
+    width: 380px;
+    height: 220px;
+
+    object-fit: contain;
+
+    background: white;
+
+    border-radius: 20px;
+
+    border: 5px solid white;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.2);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* FOTO MARIE - VERTICAL */
+
+.foto-derecha {
+    width: 280px;
+}
+
+.foto-derecha img {
+    width: 280px;
+    height: 390px;
+
+    object-fit: contain;
+
+    background: white;
+
+    border-radius: 20px;
+
+    border: 5px solid white;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.2);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* EFECTO AL PASAR EL RATÓN */
+
+.foto-contenedor img:hover {
+    transform: scale(1.05) rotate(1deg);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.25);
+}
+
+
+.foto-contenedor p {
+    margin-top: 18px;
+
+    font-size: 18px;
+
+    line-height: 1.5;
+
+    color: #555;
+
+    max-width: 350px;
+}
+
+
+/* =========================================
+   CORAZÓN CENTRAL
+========================================= */
+
+.corazon-boton {
+    border: none;
+
+    background: transparent;
+
+    font-size: 80px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease;
+
+    animation:
+        latido 1.5s infinite ease-in-out,
+        aparecer 2s ease;
+
+    filter:
+        drop-shadow(0 5px 10px rgba(0,0,0,0.15));
+}
+
+.corazon-boton:hover {
+    transform: scale(1.2);
+}
+
+.corazon-boton:active {
+    transform: scale(0.9);
+}
+
+
+/* =========================================
+   PANTALLA FINAL
+========================================= */
+
+.pantalla-final {
+    position: absolute;
+
+    width: 100%;
+    height: 100vh;
+
+    top: 0;
+    left: 0;
+
+    display: none;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fff5fa 0%,
+            #ffd6e7 50%,
+            #ffb6d2 100%
+        );
+
+    padding: 25px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   CONTENIDO CENTRAL
+========================================= */
+
+.contenido-final {
+    width: 1100px;
+
+    max-width: 92%;
+
+    padding: 15px 30px;
+
+    animation: aparecer 1.5s ease;
+}
+
+
+/* =========================================
+   TÍTULO
+========================================= */
+
+.contenido-final h1 {
+    font-size: 40px;
+
+    color: #e75480;
+
+    margin-bottom: 20px;
+
+    white-space: nowrap;
+
+    animation: aparecer 1.5s ease;
+}
+
+
+/* =========================================
+   PREGUNTA Y MENSAJE
+========================================= */
+
+.pregunta-final {
+    width: 100%;
+
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    font-size: 18px;
+
+    line-height: 1.5;
+
+    color: #555;
+
+    text-align: center;
+
+    animation: aparecer 2s ease;
+}
+
+
+/* =========================================
+   FRASE INFERIOR
+========================================= */
+
+.frase-final {
+    position: absolute;
+
+    bottom: 18px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+
+    max-width: 1050px;
+
+    padding: 0 25px;
+
+    font-size: 15px;
+
+    font-style: italic;
+
+    line-height: 1.4;
+
+    color: #777;
+
+    text-align: center;
+
+    animation: aparecer 3s ease;
+}
+
+
+/* =========================================
+   ANIMACIONES
+========================================= */
+
+@keyframes abrirCarta {
+
+    from {
+        transform: rotateX(0deg);
+    }
+
+    to {
+        transform: rotateX(180deg);
+    }
+}
+
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: scale(1);
+    }
+}
+
+
+@keyframes flotar {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+
+@keyframes subirGlobo {
+
+    0% {
+        transform:
+            translateY(0)
+            translateX(0)
+            rotate(-5deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform:
+            translateY(-50vh)
+            translateX(40px)
+            rotate(8deg);
+    }
+
+    100% {
+        transform:
+            translateY(-120vh)
+            translateX(-30px)
+            rotate(-8deg);
+
+        opacity: 0;
+    }
+}
+
+
+@keyframes subirCorazon {
+
+    0% {
+        transform:
+            translateY(100vh)
+            translateX(0)
+            rotate(-10deg);
+
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform:
+            translateY(40vh)
+            translateX(40px)
+            rotate(10deg);
+    }
+
+    100% {
+        transform:
+            translateY(-120vh)
+            translateX(-30px)
+            rotate(-10deg);
+
+        opacity: 0;
+    }
+}
+
+
+@keyframes latido {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+
+/* =========================================
+   ADAPTACIÓN PARA CELULAR
+========================================= */
+
+@media (max-width: 800px) {
+
+    .carta {
+        width: 90%;
+        max-width: 420px;
+    }
+
+    .gato-carta {
+        width: 100%;
+        height: auto;
+    }
+
+    .texto-carta {
+        margin-top: -10px;
+    }
+
+    .galeria {
+        gap: 10px;
+    }
+
+    .foto-contenedor {
+        width: 30%;
+    }
+
+    .foto-contenedor img {
+        width: 100%;
+        height: 220px;
+    }
+
+    .foto-contenedor p {
+        font-size: 14px;
+    }
+
+    .corazon-boton {
+        font-size: 55px;
+    }
+
+    .pantalla-fotos h2 {
+        font-size: 27px;
+    }
+}
